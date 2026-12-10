@@ -1,0 +1,30 @@
+[
+  {
+    "item": "jade",
+    "version": 1,
+    "prompt": "summarize-v1",
+    "candidates": [
+      "a",
+      "b"
+    ],
+    "models": [
+      "dove-11",
+      "tern-21"
+    ],
+    "began": 9
+  },
+  {
+    "item": "opal",
+    "version": 1,
+    "prompt": "summarize-v1",
+    "candidates": [
+      "a",
+      "b"
+    ],
+    "models": [
+      "dove-11",
+      "tern-21"
+    ],
+    "began": 9
+  }
+]

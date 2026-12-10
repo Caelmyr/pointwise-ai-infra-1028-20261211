@@ -1,0 +1,48 @@
+{
+  "sources": [
+    {
+      "alias": "r1",
+      "upstream": null,
+      "first": 0,
+      "last": null
+    },
+    {
+      "alias": "r2",
+      "upstream": null,
+      "first": 0,
+      "last": null
+    },
+    {
+      "alias": "alpha",
+      "upstream": "r1",
+      "first": 0,
+      "last": null
+    },
+    {
+      "alias": "alpha-mirror",
+      "upstream": "alpha",
+      "first": 0,
+      "last": null
+    },
+    {
+      "alias": "beta",
+      "upstream": "r2",
+      "first": 0,
+      "last": null
+    }
+  ],
+  "seats": [
+    {
+      "reviewer": "oncall",
+      "role": "curation",
+      "opens": 10,
+      "stops": 25
+    },
+    {
+      "reviewer": "next-review",
+      "role": "blind",
+      "opens": 26,
+      "stops": 40
+    }
+  ]
+}

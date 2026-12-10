@@ -1,0 +1,4 @@
+{"item": "jade", "version": 1, "prompt": "summarize-v1", "left": "a", "right": "b", "identifier": "jade-1", "judge": "alpha", "choice": "left", "sent": 12, "received": 14}
+{"item": "jade", "version": 1, "prompt": "summarize-v1", "left": "b", "right": "a", "identifier": "jade-2", "judge": "alpha-mirror", "choice": "right", "sent": 13, "received": 15}
+{"item": "opal", "version": 1, "prompt": "summarize-v1", "left": "a", "right": "b", "identifier": "opal-1", "judge": "alpha", "choice": "left", "sent": 12, "received": 14}
+{"item": "opal", "version": 1, "prompt": "summarize-v1", "left": "b", "right": "a", "identifier": "opal-2", "judge": "beta", "choice": "right", "sent": 13, "received": 15}

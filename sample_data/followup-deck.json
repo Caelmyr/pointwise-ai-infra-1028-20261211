@@ -1,0 +1,7 @@
+{
+  "name": "followup-deck",
+  "scan": {
+    "cutoff": 30
+  },
+  "minimum": 2
+}

@@ -1,0 +1,7 @@
+{
+  "name": "blind-deck",
+  "scan": {
+    "cutoff": 18
+  },
+  "minimum": 2
+}
