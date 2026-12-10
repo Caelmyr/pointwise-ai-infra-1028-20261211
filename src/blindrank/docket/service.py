@@ -95,15 +95,64 @@ class Docket:
             "SELECT body FROM ballots WHERE received<? ORDER BY item,version,identifier",
             (cutoff,),
         )
+        reveals = {
+            (item, version): revealed
+            for item, version, revealed in conn.execute(
+                "SELECT item,version,revealed FROM reveals"
+            )
+        }
         return WindowData(
-            catalog, gateway, tuple(Ballot.read(json.loads(body)) for body, in rows)
+            catalog,
+            gateway,
+            tuple(Ballot.read(json.loads(body)) for body, in rows),
+            reveals,
         )
+
+    def note_reveal(self, pair, ticket, at, conn):
+        """Record the first full-model reveal of a candidate version.
+
+        The reveal is permanent: it disqualifies the version from any later
+        blind deck regardless of cutoff, reticket or restart.
+        """
+        key = (pair.key.item, pair.key.version)
+        row = conn.execute(
+            "SELECT revealed FROM reveals WHERE item=? AND version=?", key
+        ).fetchone()
+        if row is not None:
+            return row[0]
+        payload = {
+            "item": pair.key.item,
+            "version": pair.key.version,
+            "ticket": ticket,
+            "revealed": at,
+        }
+        conn.execute(
+            "INSERT INTO reveals VALUES(?,?,?,?,?,?)",
+            (
+                pair.key.item,
+                pair.key.version,
+                ticket,
+                at,
+                fingerprint(payload),
+                encode(payload),
+            ),
+        )
+        return at
+
+    def reveal_log(self):
+        with self.edit() as conn:
+            return [
+                check((digest, body))
+                for digest, body in conn.execute(
+                    "SELECT digest,body FROM reveals ORDER BY item,version"
+                )
+            ]
 
     def status(self):
         with self.edit() as conn:
             return {
                 table: conn.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
-                for table in ("ballots", "tickets", "desk", "manifests")
+                for table in ("ballots", "tickets", "desk", "reveals", "manifests")
             }
 
     def manifest(self, name, value=None, conn=None):

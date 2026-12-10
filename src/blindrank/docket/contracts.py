@@ -20,6 +20,15 @@ CREATE TABLE IF NOT EXISTS desk(
     opened INTEGER NOT NULL, digest TEXT NOT NULL, body TEXT NOT NULL,
     PRIMARY KEY(ticket, view)
 );
+CREATE TABLE IF NOT EXISTS activity(
+    seq INTEGER PRIMARY KEY AUTOINCREMENT,
+    ticket TEXT NOT NULL, digest TEXT NOT NULL, body TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS reveals(
+    item TEXT NOT NULL, version INTEGER NOT NULL, ticket TEXT NOT NULL,
+    revealed INTEGER NOT NULL, digest TEXT NOT NULL, body TEXT NOT NULL,
+    PRIMARY KEY(item, version)
+);
 CREATE TABLE IF NOT EXISTS manifests(
     name TEXT PRIMARY KEY, digest TEXT NOT NULL, body TEXT NOT NULL
 );
@@ -53,3 +62,4 @@ class WindowData:
     catalog: dict
     sources: object
     ballots: tuple
+    reveals: dict

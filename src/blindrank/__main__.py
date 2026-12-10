@@ -43,6 +43,7 @@ def parser():
     diff = actions.add_parser("compare")
     diff.add_argument("earlier")
     diff.add_argument("later")
+    actions.add_parser("reveals")
     actions.add_parser("status")
     actions.add_parser("demo")
     actions.add_parser("bench").add_argument("--size", type=int, default=300)
@@ -110,6 +111,8 @@ def action(args):
         return docket.find_seats(args.role, args.at)
     if args.action == "manifests":
         return {"manifests": review.registry()}
+    if args.action == "reveals":
+        return {"reveals": docket.reveal_log()}
     if args.action == "compare":
         return review.difference(args.earlier, args.later)
     if args.action == "manifest":

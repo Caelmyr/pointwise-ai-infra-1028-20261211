@@ -13,24 +13,38 @@ def quant(value):
 
 @dataclass(frozen=True)
 class VoteCounts:
+    """Session-level tally.
+
+    Each unit is one independent original review session, not one delivered
+    ballot: several gateways can forward one reviewer's ballots and still form
+    a single session.
+    """
+
     first: int = 0
     second: int = 0
     tie: int = 0
     skipped: int = 0
+    conflicted: int = 0
 
     @property
     def participants(self):
-        return self.first + self.second + self.tie + self.skipped
+        return self.first + self.second + self.tie + self.skipped + self.conflicted
+
+    @property
+    def acting(self):
+        return self.first + self.second
 
     def step(self, group):
         if group == "first":
-            return VoteCounts(self.first + 1, self.second, self.tie, self.skipped)
+            return VoteCounts(self.first + 1, self.second, self.tie, self.skipped, self.conflicted)
         if group == "second":
-            return VoteCounts(self.first, self.second + 1, self.tie, self.skipped)
+            return VoteCounts(self.first, self.second + 1, self.tie, self.skipped, self.conflicted)
         if group == "tie":
-            return VoteCounts(self.first, self.second, self.tie + 1, self.skipped)
+            return VoteCounts(self.first, self.second, self.tie + 1, self.skipped, self.conflicted)
         if group == "skip":
-            return VoteCounts(self.first, self.second, self.tie, self.skipped + 1)
+            return VoteCounts(self.first, self.second, self.tie, self.skipped + 1, self.conflicted)
+        if group == "conflicted":
+            return VoteCounts(self.first, self.second, self.tie, self.skipped, self.conflicted + 1)
         raise ValueError("unknown tally bucket")
 
     def combine(self, other):
@@ -39,6 +53,7 @@ class VoteCounts:
             self.second + other.second,
             self.tie + other.tie,
             self.skipped + other.skipped,
+            self.conflicted + other.conflicted,
         )
 
     def split(self):
@@ -55,9 +70,11 @@ class VoteCounts:
             "candidates": dict(zip(pair.candidates, (self.first, self.second))),
             "ties": self.tie,
             "skips": self.skipped,
+            "conflicted": self.conflicted,
             "first_share": self.split(),
             "decision": self.winner(pair),
-            "active": self.first + self.second,
+            "active": self.acting,
+            "winning_support": max(self.first, self.second),
             "received": self.participants,
         }
 
@@ -72,4 +89,7 @@ class Threshold:
         code(self.label, "threshold name")
 
     def passes(self, document):
-        return document["active"] >= self.minimum and document["decision"] is not None
+        return (
+            document["winning_support"] >= self.minimum
+            and document["decision"] is not None
+        )

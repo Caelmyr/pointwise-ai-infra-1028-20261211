@@ -9,6 +9,7 @@ class Set:
     pairs: dict
     admitted: dict
     discarded: dict
+    reveals: dict
 
 
 def compare(window, sweep):
@@ -35,6 +36,10 @@ def compare(window, sweep):
         if ballot.pair != pair.key:
             counters[item]["version"] += 1
             continue
+        revealed = window.reveals.get((pair.key.item, pair.key.version))
+        if revealed is not None and ballot.received >= revealed:
+            counters[item]["post-unblinding"] += 1
+            continue
         try:
             source = window.sources.path(ballot.judge, ballot.sent)
             mark = Mark(pair, ballot, source)
@@ -48,6 +53,7 @@ def compare(window, sweep):
         selected,
         {item: tuple(marks) for item, marks in admitted.items()},
         dict(counters),
+        dict(window.reveals),
     )
 
 

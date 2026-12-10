@@ -15,6 +15,7 @@ ROUTES = {
     ("POST", "/docket/item"): "catalog",
     ("POST", "/docket/lineage"): "lineage",
     ("POST", "/docket/seats"): "seats",
+    ("GET", "/docket/reveals"): "reveals",
     ("POST", "/ballots/extent"): "extent",
     ("GET", "/holdout"): "manifest_registry",
     ("POST", "/holdout/compare"): "difference",

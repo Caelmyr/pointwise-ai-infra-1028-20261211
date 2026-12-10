@@ -35,6 +35,7 @@ class Counter:
             "seats": self.seats,
             "extent": self.extent,
             "manifest_registry": lambda _: {"manifests": self.review.registry()},
+            "reveals": lambda _: {"reveals": self.docket.reveal_log()},
             "difference": self.difference,
         }
 

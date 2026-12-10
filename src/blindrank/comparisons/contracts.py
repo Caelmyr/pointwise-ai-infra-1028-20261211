@@ -58,6 +58,15 @@ class Mark:
         return "catalog" if self.ballot.left == self.pair.candidates[0] else "reversed"
 
     @property
+    def session(self):
+        """The original review session, i.e. the root upstream gateway.
+
+        Several wrapper gateways can forward one reviewer's ballots; they all
+        collapse onto the same root and therefore the same session.
+        """
+        return self.lineage[-1]
+
+    @property
     def winner(self):
         return self.ballot.selected()
 
@@ -66,9 +75,12 @@ class Mark:
             "identifier": self.ballot.identifier,
             "gateway": self.ballot.judge,
             "path": list(self.lineage),
+            "session": self.session,
             "orientation": self.orientation,
+            "left": self.ballot.left,
+            "right": self.ballot.right,
+            "choice": self.ballot.choice,
             "winner": self.winner,
             "sent": self.ballot.sent,
             "received": self.ballot.received,
-            "choice": self.ballot.choice,
         }
